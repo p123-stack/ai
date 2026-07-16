@@ -10,8 +10,11 @@ use Laravel\Ai\Console\Commands\ChatCommand;
 use Laravel\Ai\Console\Commands\MakeAgentCommand;
 use Laravel\Ai\Console\Commands\MakeAgentMiddlewareCommand;
 use Laravel\Ai\Console\Commands\MakeToolCommand;
+use Laravel\Ai\Console\Commands\Neo4jImportCommand;
+use Laravel\Ai\Console\Commands\Neo4jInstallCommand;
 use Laravel\Ai\Contracts\ConversationStore;
 use Laravel\Ai\Enums\Lab;
+use Laravel\Ai\Neo4j\Neo4jServiceProvider;
 use Laravel\Ai\Responses\AudioResponse;
 use Laravel\Ai\Storage\DatabaseConversationStore;
 
@@ -30,6 +33,8 @@ class AiServiceProvider extends ServiceProvider
         ));
 
         $this->mergeConfigFrom(__DIR__.'/../config/ai.php', 'ai');
+
+        $this->app->register(Neo4jServiceProvider::class);
     }
 
     /**
@@ -135,6 +140,8 @@ class AiServiceProvider extends ServiceProvider
             MakeAgentCommand::class,
             MakeAgentMiddlewareCommand::class,
             MakeToolCommand::class,
+            Neo4jInstallCommand::class,
+            Neo4jImportCommand::class,
         ]);
     }
 

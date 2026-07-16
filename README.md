@@ -29,3 +29,7 @@ Please review [our security policy](https://github.com/laravel/ai/security/polic
 ## License
 
 The Laravel AI SDK is open-sourced software licensed under the [MIT license](LICENSE.md).
+
+## Neo4j Vector RAG (experimental)
+
+This fork includes optional Neo4j document storage and vector RAG. See [docs/Neo4j.md](docs/Neo4j.md).
