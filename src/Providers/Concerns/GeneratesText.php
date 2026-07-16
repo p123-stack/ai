@@ -22,6 +22,9 @@ use Laravel\Ai\Events\ToolInvoked;
 use Laravel\Ai\Gateway\TextGenerationOptions;
 use Laravel\Ai\Messages\UserMessage;
 use Laravel\Ai\Middleware\RememberConversation;
+use Laravel\Ai\Neo4j\Concerns\RetrievesWithNeo4j;
+use Laravel\Ai\Neo4j\Contracts\DocumentRetriever;
+use Laravel\Ai\Neo4j\Middleware\RetrieveFromNeo4j;
 use Laravel\Ai\Prompts\AgentPrompt;
 use Laravel\Ai\Responses\AgentResponse;
 use Laravel\Ai\Responses\StructuredAgentResponse;
@@ -109,6 +112,11 @@ trait GeneratesText
             if ($agent->hasConversationParticipant()) {
                 $middleware[] = new RememberConversation(resolve(ConversationStore::class), $this);
             }
+        }
+
+        if (in_array(RetrievesWithNeo4j::class, class_uses_recursive($agent), true)
+            && config('neo4j.features.retrieval', true)) {
+            $middleware[] = new RetrieveFromNeo4j(resolve(DocumentRetriever::class));
         }
 
         return $agent instanceof HasMiddleware

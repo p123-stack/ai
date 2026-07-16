@@ -28,6 +28,7 @@
         "driftingly/rector-laravel": "^2.5",
         "laravel/mcp": "^0.8",
         "laravel/pint": "^1.26",
+        "laudis/neo4j-php-client": "^3.6",
         "mockery/mockery": "^1.6.12",
         "orchestra/testbench": "^10.6|^11.0",
         "pestphp/pest": "^3.0|^4.0",
@@ -36,7 +37,8 @@
         "rector/rector": "^2.5"
     },
     "suggest": {
-        "laravel/mcp": "Required to use MCP client tools or MCP server tools with Laravel AI agents."
+        "laravel/mcp": "Required to use MCP client tools or MCP server tools with Laravel AI agents.",
+        "laudis/neo4j-php-client": "Required to use Neo4j document storage and vector RAG retrieval."
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
